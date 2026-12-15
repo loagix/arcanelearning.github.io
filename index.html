@@ -3,75 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arcane Learning</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <title>PolarCalc</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="snow-canvas"></canvas>
+  <div class="page">
+    <div class="left-panel">
+      <div class="brand">
+        <h1>PolarCalc</h1>
+        <p class="tagline">AI-powered snow day predictions</p>
+      </div>
+      <div class="form">
+        <div class="field">
+          <label for="zip">ZIP or Postal Code</label>
+          <input type="text" id="zip" placeholder="e.g. 10001 or K1A 0A9" maxlength="10" autocomplete="off" />
+        </div>
 
-  <nav class="sidebar">
-    <div class="sidebar-logo">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2 C11.6 7.2 7.2 11.6 2 12 C7.2 12.4 11.6 16.8 12 22 C12.4 16.8 16.8 12.4 22 12 C16.8 11.6 12.4 7.2 12 2Z" fill="#38bdf8"/>
-        <path d="M12 5 C11.8 8.8 8.8 11.8 5 12 C8.8 12.2 11.8 15.2 12 19 C12.2 15.2 15.2 12.2 19 12 C15.2 11.8 12.2 8.8 12 5Z" fill="#bae6fd"/>
-      </svg>
-      Arcane Learning
+        <div class="field">
+          <label>School Type</label>
+          <div class="seg-control" id="school-type-ctrl">
+            <button class="seg-btn active" data-val="public">Public</button>
+            <button class="seg-btn" data-val="rural">Rural</button>
+            <button class="seg-btn" data-val="private">Private</button>
+            <button class="seg-btn" data-val="college">College</button>
+          </div>
+          <input type="hidden" id="school-type" value="public" />
+        </div>
+
+        <div class="field">
+          <label for="snow-days">Snow Days Used This Year</label>
+          <input type="number" id="snow-days" placeholder="0" min="0" max="30" />
+        </div>
+
+        <button id="calc-btn">Calculate Snow Day Chance</button>
+      </div>
     </div>
 
-    <a href="games/meme-madness/index.html" class="sidebar-play">
-      <svg viewBox="0 0 20 20" fill="currentColor">
-        <polygon points="6,4 16,10 6,16"/>
-      </svg>
-      Play
-    </a>
-
-    <div class="sidebar-nav">
-      <a href="index.html" class="nav-item active">
-        <svg viewBox="0 0 20 20" fill="none">
-          <path d="M3 9.5L10 3l7 6.5V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5Z" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-        Home
-      </a>
-      <a href="arcade.html" class="nav-item">
-        <svg viewBox="0 0 20 20" fill="none">
-          <rect x="2" y="6" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="6.5" cy="13.5" r="1.5" fill="currentColor"/>
-          <circle cx="13.5" cy="13.5" r="1.5" fill="currentColor"/>
-          <path d="M6.5 9.5h2M7.5 8.5v2M11.5 9.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M6 6V4.5a4 4 0 0 1 8 0V6" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-        Arcade
-      </a>
+    <div class="right-panel">
+      <div id="result" class="result hidden"></div>
     </div>
-  </nav>
+  </div>
 
-  <main class="main-content">
-    <div class="featured-label">Featured</div>
-    <div class="featured-row">
-
-      <a href="games/meme-madness/index.html" class="featured-card">
-        <div class="featured-img">
-          <img src="images/meme-madness-logo.png" alt="Meme Madness" />
-        </div>
-        <div class="featured-info">
-          <h2 class="featured-title">Meme Madness</h2>
-          <p class="featured-desc">Multiplayer · Party Game — The ultimate social hangout</p>
-          <span class="featured-play-btn">Play</span>
-        </div>
-      </a>
-
-      <a href="kart-party-deluxe.html" class="featured-card kart-party">
-        <div class="featured-img kart-img">
-          <img src="images/kart-portrait.png" alt="Kart Party Deluxe" />
-        </div>
-        <div class="featured-info">
-          <h2 class="featured-title">Kart Party Deluxe</h2>
-          <p class="featured-desc">Racing · Party Game — Rev up and race your friends</p>
-          <span class="featured-play-btn">Play</span>
-        </div>
-      </a>
-
-    </div>
-  </main>
-
+  <script src="app.js"></script>
 </body>
 </html>
